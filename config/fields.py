@@ -1,5 +1,9 @@
 """Field builders for twilight-bundle.json (the same shapes the published bundles use)."""
-import json, uuid
+import json, uuid, re
+REPO = {"owner": "fooz1980k-sudo", "name": None}
+def use_repo(name): REPO["name"] = name
+def media(f): return f"https://raw.githubusercontent.com/{REPO['owner']}/{REPO['name']}/main/previews/media/{f}"
+def ML(ar, en): return {"ar": ar, "en": en}
 
 def T(id, label, value="", ml=True, fmt="text", req=False, mx=120, ph=""):
     f = {"id": id, "icon": "sicon-format-text-alt", "type": "string", "label": label, "format": fmt, "required": req, "maxLength": mx, "value": value, "placeholder": ph}
@@ -7,12 +11,18 @@ def T(id, label, value="", ml=True, fmt="text", req=False, mx=120, ph=""):
     return f
 def TA(id, label, value="", mx=300, ph=""): return T(id, label, value, fmt="textarea", mx=mx, ph=ph)
 def IMG(id, label, value=""): return {"id": id, "icon": "sicon-image-landscape", "type": "string", "format": "image", "label": label, "required": False, "value": value}
-def URL(id, label, value=""): return {"id": id, "icon": "sicon-link", "type": "string", "format": "url", "label": label, "required": False, "value": value, "placeholder": "https://"}
+def URL(id, label, value=""):
+    # form-builder-3 rejects relative links ("/", "/cart") as invalid and refuses to save; leave empty (component falls back to the right store page) or use a full https URL.
+    if value and not str(value).startswith("http"): value = ""
+    return {"id": id, "icon": "sicon-link", "type": "string", "format": "url", "label": label, "required": False, "value": value, "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"}
 def COLOR(id, label, value=""): return {"id": id, "icon": "sicon-color-palette", "type": "string", "format": "color", "inputType": "color", "label": label, "required": False, "value": value}
-def SW(id, label, v=False): return {"id": id, "icon": "sicon-toggle-off", "type": "boolean", "format": "switch", "label": label, "required": False, "value": v}
+def SW(id, label, v=False): return {"id": id, "icon": "sicon-toggle-off", "type": "boolean", "format": "switch", "label": label, "required": False, "value": v, "selected": v}
 def NUM(id, label, v, mn, mx): return {"id": id, "icon": "sicon-hashtag", "type": "number", "format": "slider", "label": label, "required": False, "value": v, "minimum": mn, "maximum": mx}
 def INT(id, label, v=0, req=False): return {"id": id, "icon": "sicon-hashtag", "type": "number", "format": "number", "label": label, "required": req, "value": v}
-def DATE(id, label): return {"id": id, "icon": "sicon-calendar-time", "type": "string", "format": "datetime", "inputType": "date", "label": label, "required": False, "value": ""}
+def DATE(id, label, value):
+    # Salla's form-builder-3 crashes ("Invalid time value") on an empty datetime, which blanks the whole settings panel. Always ship a real default.
+    assert value, "datetime fields need a real default"
+    return {"id": id, "icon": "sicon-calendar-time", "type": "string", "format": "datetime", "inputType": "date", "label": label, "required": False, "value": value}
 def RADIO(id, label, opts, sel=None):
     o = [{"label": l, "value": v, "key": str(v)} for v, l in opts]
     s = next((x for x in o if x["value"] == sel), o[0])
@@ -37,8 +47,9 @@ def DESIGN(theme="auto", anim="rise", align="start"):
     """Shared design system: 30 settings every component understands."""
     return [
         RADIO("s_theme", "🎨 نمط التصميم", THEMES, theme),
-        COLOR("s_accent", "🎨 اللون الأساسي (فارغ = لون متجرك)"), COLOR("s_accent2", "🎨 اللون الثانوي"),
-        COLOR("s_bg", "🎨 لون الخلفية"), COLOR("s_text", "🎨 لون النص"), COLOR("s_card", "🎨 لون البطاقات"),
+        SW("s_custom_colors", "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك", False),
+        COLOR("s_accent", "🎨 اللون الأساسي", "#b88a44"), COLOR("s_accent2", "🎨 اللون الثانوي", "#7a5a2c"),
+        COLOR("s_bg", "🎨 لون الخلفية", "#ffffff"), COLOR("s_text", "🎨 لون النص", "#17140f"), COLOR("s_card", "🎨 لون البطاقات", "#faf8f4"),
         IMG("s_bg_image", "🖼️ صورة خلفية للقسم (اختياري)"), NUM("s_overlay", "🖼️ تعتيم صورة الخلفية (%)", 45, 0, 90),
         RADIO("s_pattern", "🖼️ زخرفة الخلفية", [("none", "بدون"), ("dots", "نقاط"), ("grid", "شبكة"), ("arabesque", "نجمة عربية"), ("waves", "أمواج")]),
         RADIO("s_font", "🔤 الخط", [("inherit", "خط المتجر"), ("tajawal", "تجوال"), ("cairo", "القاهرة"), ("almarai", "المراعي"), ("plex", "IBM Plex عربي"), ("messiri", "المسيري"), ("readex", "ريدكس"), ("kufi", "نوتو كوفي"), ("amiri", "أميري"), ("rubik", "روبيك")]),
@@ -52,7 +63,6 @@ def DESIGN(theme="auto", anim="rise", align="start"):
         RADIO("s_anim", "✨ حركة الظهور", [("none", "بدون"), ("fade", "تلاشي"), ("rise", "صعود"), ("zoom", "تكبير"), ("blur", "ضبابي"), ("slide", "انزلاق")], anim),
         NUM("s_anim_ms", "✨ سرعة الحركة (ms)", 700, 150, 2000), SW("s_stagger", "✨ ظهور متتابع للعناصر", True),
         SW("s_hide_mobile", "📱 إخفاء على الجوال"), SW("s_hide_desktop", "🖥️ إخفاء على الكمبيوتر"),
-        DATE("s_from", "🗓️ إظهار ابتداءً من (اختياري)"), DATE("s_to", "🗓️ إخفاء بعد (اختياري)"),
         T("s_anchor", "🔗 معرّف القسم للروابط الداخلية (مثلاً offers)", "", ml=False, mx=40),
         SW("s_hints", "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)", True),
     ]
@@ -71,12 +81,37 @@ def count(fields):
         if f.get("type") == "collection": n += count(f["fields"])
     return n
 
-def build(slug, name, desc, comps, repo_owner="fooz1980k-sudo", repo=None):
-    repo = repo or slug
+def lint(comps):
+    """Fail the build on anything Salla's form-builder-3 or reviewers choke on."""
+    errs = []
+    def walk(fs, where):
+        for f in fs:
+            w = f"{where}.{f['id']}"
+            if f.get("type") == "string" and f.get("format") in ("datetime", "date", "time") and not f.get("value"): errs.append(f"{w}: empty datetime crashes the settings panel")
+            if f.get("type") == "boolean" and f.get("selected") != f.get("value"): errs.append(f"{w}: boolean needs selected == value")
+            if f.get("type") == "items" and f.get("source") == "products" and f.get("required"): errs.append(f"{w}: required products block saving the defaults")
+            if f.get("type") == "collection":
+                if f.get("required") and not f.get("value"): errs.append(f"{w}: required collection without default items")
+                walk(f["fields"], w)
+    def clean(fs):
+        for f in fs:
+            if f.get("type") == "collection":
+                urls = {x["id"] for x in f["fields"] if x.get("format") == "url"}
+                for it in f.get("value") or []:
+                    for k in list(it):
+                        if k in urls and not str(it[k]).startswith("http"): del it[k]
+                clean(f["fields"])
+    for c in comps: clean(c["fields"]); walk(c["fields"], c["name"])
+    if errs: raise SystemExit("LINT FAILED:\n" + "\n".join(errs))
+
+def build(slug, name, desc, comps, repo=None, repo_owner="fooz1980k-sudo", keys=None, tpl=None):
+    """keys/tpl: keep the component keys and template id already registered in Salla Partners."""
+    repo = repo or REPO["name"] or slug
+    lint(comps)
     U = lambda n: str(uuid.uuid5(uuid.NAMESPACE_URL, f"{slug}/{n}"))
     img = f"https://raw.githubusercontent.com/{repo_owner}/{repo}/main/previews/{{}}.jpg"
-    for c in comps: c["key"] = U(c["name"]); c["image"] = img.format(c["name"])
-    tpl_id = U("template")
+    for c in comps: c["key"] = (keys or {}).get(c["name"]) or U(c["name"]); c["image"] = img.format(c["name"])
+    tpl_id = tpl or U("template")
     out = {"name": name, "description": desc,
            "author": {"name": "Khaled Alshamrani", "email": "fooz1980k@gmail.com", "url": f"https://github.com/{repo_owner}/{repo}"},
            "repository": f"https://github.com/{repo_owner}/{repo}", "components": comps, "author_email": "fooz1980k@gmail.com", "support_url": "https://smmlystore.com",
@@ -93,7 +128,18 @@ OFF = ["citizen", "summer", "winter", "hijri_new_year"]
 def OCCSW(prefix_label="🗓️ "):
     return [SW(f"o_{k}", f"{prefix_label}{n}", k not in OFF) for k, n in OCCS]
 def OCCCFG():
+    # No datetime fields here: an empty datetime blanks Salla's whole settings panel. The editor date preview uses ?tw_date=YYYY-MM-DD instead.
     return [RADIO("override", "🎛️ تحكم يدوي بالموسم", [("auto", "تلقائي (مستحسن)"), ("none", "إيقاف المواسم")] + OCCS),
-            NUM("lead_days", "🧠 ابدأ «قرّب الموسم» قبل (أيام)", 14, 0, 45), DATE("preview_date", "🧪 جرّب تاريخاً (داخل المحرر فقط)"),
+            NUM("lead_days", "🧠 ابدأ «قرّب الموسم» قبل (أيام)", 14, 0, 45),
             NUM("pay_day", "💸 يوم الراتب في الشهر", 27, 1, 31), RADIO("pay_shift", "💸 إذا وافق الراتب الجمعة أو السبت", [("before", "يُقدَّم للخميس"), ("after", "يُؤخَّر للأحد"), ("none", "لا يتغير")]),
-            DATE("school_date", "🎒 تاريخ أول يوم دراسي"), NUM("wf_days", "🏷️ أيام قبل الجمعة البيضاء", 7, 0, 21)]
+            T("school_date", "🎒 تاريخ أول يوم دراسي بصيغة 2027-08-22 (اتركه فارغاً للتقدير التلقائي)", "", ml=False, mx=10, ph="2027-08-22"), NUM("wf_days", "🏷️ أيام قبل الجمعة البيضاء", 7, 0, 21)]
+
+ICONS = [("truck", "🚚 شاحنة توصيل"), ("return", "↩️ استرجاع"), ("lock", "🔒 قفل / دفع آمن"), ("chat", "💬 محادثة / دعم"), ("shield", "🛡️ درع / ضمان"), ("star", "⭐ نجمة"), ("gift", "🎁 هدية"), ("clock", "⏰ ساعة"),
+         ("check", "✅ علامة صح"), ("card", "💳 بطاقة دفع"), ("award", "🏅 وسام"), ("phone", "📞 هاتف"), ("box", "📦 صندوق / تغليف"), ("heart", "❤️ قلب"), ("tag", "🏷️ خصم / سعر"), ("leaf", "🌿 طبيعي"),
+         ("medal", "🥇 جودة"), ("sparkle", "✨ لمعة"), ("ruler", "📏 مقاس"), ("wallet", "👛 محفظة"), ("user", "👤 شخص"), ("map", "📍 موقع"), ("bolt", "⚡ سرعة")]
+def ICON(id="icon", label="الأيقونة", sel="check"): return RADIO(id, label, ICONS, sel)
+def ICONV(k):
+    """Collection item value for an ICON field."""
+    l = dict(ICONS)[k]; return [{"label": l, "value": k, "key": k}]
+def OPTV(opts, k):
+    l = dict(opts)[k]; return [{"label": l, "value": k, "key": str(k)}]

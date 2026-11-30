@@ -30,18 +30,17 @@ export class Smart extends LitElement {
     this.io.observe(this);
   }
   disconnectedCallback() { super.disconnectedCallback(); this.io?.disconnect(); }
-  /** Hidden by the merchant's schedule or device rule? */
+  /** Hidden by the merchant's device rule? */
   protected hiddenNow(): boolean {
-    const c = this.c; const now = Date.now();
-    const from = Date.parse(String(c.s_from || '')); const to = Date.parse(String(c.s_to || ''));
-    if (Number.isFinite(from) && now < from) return true; if (Number.isFinite(to) && now > to) return true;
+    const c = this.c;
     const d = device(); if (bool(c.s_hide_mobile) && d === 'mobile') return true; if (bool(c.s_hide_desktop) && d !== 'mobile') return true;
     return false;
   }
   protected vars(extra = ''): string {
     const c = this.c; const v: string[] = [];
     const set = (k: string, val: unknown) => { if (val !== '' && val != null) v.push(`${k}:${val}`); };
-    set('--a', c.s_accent || ''); set('--a2', c.s_accent2 || ''); set('--bgc', c.s_bg || ''); set('--fgc', c.s_text || ''); set('--cardc', c.s_card || '');
+    // Custom colours apply only when the merchant switches them on; otherwise the section follows the store's own colours.
+    if (bool(c.s_custom_colors)) { set('--a', c.s_accent || ''); set('--a2', c.s_accent2 || ''); set('--bgc', c.s_bg || ''); set('--fgc', c.s_text || ''); set('--cardc', c.s_card || ''); }
     set('--r', `${num(c.s_radius, 22)}px`); set('--gap', `${num(c.s_gap, 18)}px`); set('--ts', `${num(c.s_title_size, 38)}px`); set('--fs', `${num(c.s_text_size, 16)}px`);
     set('--pt', `${num(c.s_pad_top, 56)}px`); set('--pb', `${num(c.s_pad_bottom, 56)}px`); set('--maxw', WIDTH[opt(c.s_width, 'normal')] ?? '1240px');
     set('--sh', SH[Math.max(0, Math.min(5, num(c.s_shadow, 2)))]); set('--ms', `${num(c.s_anim_ms, 700)}ms`); set('--ov', String(num(c.s_overlay, 45) / 100));
@@ -96,6 +95,8 @@ export class Smart extends LitElement {
   .th-glass .pc, .th-glass .panel { backdrop-filter: blur(14px); }
   .th-accent { --BG: var(--bgc, linear-gradient(135deg, var(--A), var(--A2))); --FG: var(--fgc, #fff); --CARD: var(--cardc, rgba(255,255,255,.12)); }
   .th-dark, .th-midnight, .th-accent { --LINE: rgba(255,255,255,.14); }
+  /* On dark themes a dark store colour disappears; lift it so icons, prices and buttons stay readable. */
+  .th-dark, .th-midnight { --A: color-mix(in srgb, var(--a, var(--color-primary, #b88a44)) 62%, #fff); } .th-dark .btn:not(.ghost), .th-midnight .btn:not(.ghost) { color: #111; } .th-dark .bdg:not(.alt):not(.ok):not(.warn):not(.soft), .th-midnight .bdg:not(.alt):not(.ok):not(.warn):not(.soft) { color: #111; }
   .pt-dots { background-image: radial-gradient(color-mix(in srgb, currentColor 12%, transparent) 1px, transparent 1.4px), var(--BG); background-size: 18px 18px, auto; }
   .pt-grid { background-image: linear-gradient(var(--LINE) 1px, transparent 1px), linear-gradient(90deg, var(--LINE) 1px, transparent 1px), var(--BG); background-size: 36px 36px, 36px 36px, auto; }
   .pt-arabesque { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%23999' stroke-opacity='.18'/%3E%3C/svg%3E"), var(--BG); }

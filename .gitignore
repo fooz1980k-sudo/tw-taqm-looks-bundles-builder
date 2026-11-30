@@ -1,3 +1,5 @@
 node_modules
 shots/
 demo/shots/
+config/__pycache__/
+__pycache__/

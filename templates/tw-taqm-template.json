@@ -38,7 +38,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 260,
-          "value": "",
+          "value": "كل ما زادت قطع طقمك زاد خصمك، وتضيفه للسلة بضغطة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -49,7 +49,8 @@
           "format": "switch",
           "label": "إظهار العنوان والوصف",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "slots",
@@ -92,13 +93,14 @@
               "format": "switch",
               "label": "مطلوبة",
               "required": false,
-              "value": true
+              "value": true,
+              "selected": true
             },
             {
               "id": "products",
               "icon": "sicon-box",
               "type": "items",
-              "label": "منتجات هذه الخانة",
+              "label": "منتجات هذه الخانة (بدونها تُبنى الخانات تلقائياً من أقسام متجرك)",
               "placeholder": "ابحث في منتجاتك...",
               "format": "dropdown-list",
               "source": "products",
@@ -107,7 +109,7 @@
               "selected": [],
               "searchable": true,
               "multichoice": true,
-              "minLength": 1,
+              "minLength": 0,
               "maxLength": 20
             }
           ],
@@ -147,7 +149,8 @@
           "format": "switch",
           "label": "🧠 اختيار مسبق لأفضل قطعة متوفرة في كل خانة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "tiers",
@@ -201,7 +204,7 @@
           "required": false,
           "maxLength": 30,
           "value": "",
-          "placeholder": ""
+          "placeholder": "مثال: SET10"
         },
         {
           "id": "nudge",
@@ -210,7 +213,8 @@
           "format": "switch",
           "label": "🧠 تلميح «أضف قطعة وخذ خصم أعلى»",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "board",
@@ -219,7 +223,8 @@
           "format": "switch",
           "label": "لوحة الطقم المتحركة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "summary_title",
@@ -305,7 +310,8 @@
           "format": "switch",
           "label": "🧠 رتّب الخيارات حسب سلوك الزائر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_theme",
@@ -360,14 +366,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -377,7 +393,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -387,7 +403,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -397,7 +413,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -407,7 +423,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -691,7 +707,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -800,7 +817,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -809,7 +827,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -818,27 +837,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -858,7 +858,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "1dcae573-a587-574e-80e7-71b2a23923c6",
@@ -901,7 +902,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 260,
-          "value": "",
+          "value": "إضافات متناسقة مع المنتج تضيفها كلها للسلة بضغطة واحدة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -912,7 +913,8 @@
           "format": "switch",
           "label": "إظهار العنوان والوصف",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "main",
@@ -1038,7 +1040,8 @@
           "format": "switch",
           "label": "🧠 فضّل إضافات بسعر متناسق مع المنتج الأساسي",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "harmony_ratio",
@@ -1058,7 +1061,8 @@
           "format": "switch",
           "label": "تحديد الإضافات مسبقاً",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "discount",
@@ -1080,7 +1084,7 @@
           "required": false,
           "maxLength": 30,
           "value": "",
-          "placeholder": ""
+          "placeholder": "مثال: SET10"
         },
         {
           "id": "button",
@@ -1090,7 +1094,7 @@
           "format": "text",
           "required": false,
           "maxLength": 30,
-          "value": "",
+          "value": "أضف المختار للسلة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -1101,7 +1105,8 @@
           "format": "switch",
           "label": "🧠 رتّب حسب سلوك الزائر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_theme",
@@ -1156,14 +1161,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -1173,7 +1188,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -1183,7 +1198,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -1193,7 +1208,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -1203,7 +1218,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -1487,7 +1502,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -1596,7 +1612,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -1605,7 +1622,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -1614,27 +1632,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -1654,7 +1653,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "40d58744-3d38-54fa-9e55-88d03a3a23aa",
@@ -1685,7 +1685,7 @@
           "format": "text",
           "required": false,
           "maxLength": 90,
-          "value": "",
+          "value": "اختر قطعك بنفسك… ووفّر",
           "placeholder": "",
           "multilanguage": true
         },
@@ -1697,7 +1697,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 260,
-          "value": "",
+          "value": "اختر العدد المطلوب من المنتجات وشوف توفيرك الحقيقي مباشرة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -1708,7 +1708,8 @@
           "format": "switch",
           "label": "إظهار العنوان والوصف",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "products",
@@ -1781,7 +1782,8 @@
           "format": "switch",
           "label": "🧠 رتّب المنتجات حسب سلوك الزائر (ما شاهده وأضافه)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "hide_oos",
@@ -1790,7 +1792,8 @@
           "format": "switch",
           "label": "إخفاء المنتجات النافدة",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "count",
@@ -1827,12 +1830,12 @@
           "id": "offer_label",
           "icon": "sicon-format-text-alt",
           "type": "string",
-          "label": "عنوان العرض (فارغ = تلقائي)",
+          "label": "عنوان العرض (اتركه فارغاً ليُكتب تلقائياً من العدد والسعر)",
           "format": "text",
           "required": false,
           "maxLength": 60,
           "value": "",
-          "placeholder": "",
+          "placeholder": "أي 3 بـ 199 ر.س",
           "multilanguage": true
         },
         {
@@ -1844,7 +1847,7 @@
           "required": false,
           "maxLength": 30,
           "value": "",
-          "placeholder": ""
+          "placeholder": "مثال: SET10"
         },
         {
           "id": "button",
@@ -1933,14 +1936,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -1950,7 +1963,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -1960,7 +1973,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -1970,7 +1983,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -1980,7 +1993,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -2264,7 +2277,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -2373,7 +2387,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -2382,7 +2397,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -2391,27 +2407,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -2431,7 +2428,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "19237783-5ab5-57e2-ad52-168d6f8cba27",
@@ -2462,7 +2460,7 @@
           "format": "text",
           "required": false,
           "maxLength": 90,
-          "value": "",
+          "value": "خصم أكبر مع كل قطعة إضافية",
           "placeholder": "",
           "multilanguage": true
         },
@@ -2474,7 +2472,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 260,
-          "value": "",
+          "value": "حدد الكمية وشوف الخصم والسعر النهائي قبل ما تضيف للسلة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -2485,7 +2483,8 @@
           "format": "switch",
           "label": "إظهار العنوان والوصف",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "product",
@@ -2596,7 +2595,7 @@
           "required": false,
           "maxLength": 30,
           "value": "",
-          "placeholder": ""
+          "placeholder": "مثال: SET10"
         },
         {
           "id": "start_qty",
@@ -2627,7 +2626,8 @@
           "format": "switch",
           "label": "🧠 تلميح الشريحة التالية",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "show_stock",
@@ -2636,7 +2636,8 @@
           "format": "switch",
           "label": "إظهار المخزون الفعلي",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "button",
@@ -2703,14 +2704,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -2720,7 +2731,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -2730,7 +2741,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -2740,7 +2751,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -2750,7 +2761,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -3034,7 +3045,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -3143,7 +3155,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -3152,7 +3165,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -3161,27 +3175,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -3201,7 +3196,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "9b272183-5d86-5f20-943e-7ec4b4ee831b",
@@ -3232,7 +3228,7 @@
           "format": "text",
           "required": false,
           "maxLength": 90,
-          "value": "",
+          "value": "نسّق إطلالتك قطعة قطعة",
           "placeholder": "",
           "multilanguage": true
         },
@@ -3244,7 +3240,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 260,
-          "value": "",
+          "value": "قلّب بين القطع لين تلقى التنسيق اللي يعجبك وضمن ميزانيتك",
           "placeholder": "",
           "multilanguage": true
         },
@@ -3255,7 +3251,8 @@
           "format": "switch",
           "label": "إظهار العنوان والوصف",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "rows",
@@ -3284,7 +3281,7 @@
               "id": "products",
               "icon": "sicon-box",
               "type": "items",
-              "label": "منتجات الصف",
+              "label": "منتجات الصف (بدونها تُبنى الصفوف تلقائياً من أقسام متجرك)",
               "placeholder": "ابحث في منتجاتك...",
               "format": "dropdown-list",
               "source": "products",
@@ -3293,7 +3290,7 @@
               "selected": [],
               "searchable": true,
               "multichoice": true,
-              "minLength": 1,
+              "minLength": 0,
               "maxLength": 20
             }
           ],
@@ -3325,7 +3322,8 @@
           "format": "switch",
           "label": "مؤشر الميزانية",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "row_height",
@@ -3358,7 +3356,7 @@
           "format": "textarea",
           "required": false,
           "maxLength": 200,
-          "value": "",
+          "value": "قلّب القطع بالأسهم أو اضغط «نسّق لي» ونختار لك تنسيقاً ضمن ميزانيتك",
           "placeholder": "",
           "multilanguage": true
         },
@@ -3395,7 +3393,7 @@
           "required": false,
           "maxLength": 30,
           "value": "",
-          "placeholder": ""
+          "placeholder": "مثال: SET10"
         },
         {
           "id": "products",
@@ -3503,14 +3501,24 @@
           ]
         },
         {
+          "id": "s_custom_colors",
+          "icon": "sicon-toggle-off",
+          "type": "boolean",
+          "format": "switch",
+          "label": "🎨 استخدم الألوان المخصصة التالية بدل ألوان متجرك",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
           "id": "s_accent",
           "icon": "sicon-color-palette",
           "type": "string",
           "format": "color",
           "inputType": "color",
-          "label": "🎨 اللون الأساسي (فارغ = لون متجرك)",
+          "label": "🎨 اللون الأساسي",
           "required": false,
-          "value": ""
+          "value": "#b88a44"
         },
         {
           "id": "s_accent2",
@@ -3520,7 +3528,7 @@
           "inputType": "color",
           "label": "🎨 اللون الثانوي",
           "required": false,
-          "value": ""
+          "value": "#7a5a2c"
         },
         {
           "id": "s_bg",
@@ -3530,7 +3538,7 @@
           "inputType": "color",
           "label": "🎨 لون الخلفية",
           "required": false,
-          "value": ""
+          "value": "#ffffff"
         },
         {
           "id": "s_text",
@@ -3540,7 +3548,7 @@
           "inputType": "color",
           "label": "🎨 لون النص",
           "required": false,
-          "value": ""
+          "value": "#17140f"
         },
         {
           "id": "s_card",
@@ -3550,7 +3558,7 @@
           "inputType": "color",
           "label": "🎨 لون البطاقات",
           "required": false,
-          "value": ""
+          "value": "#faf8f4"
         },
         {
           "id": "s_bg_image",
@@ -3834,7 +3842,8 @@
           "format": "switch",
           "label": "📐 إطار رفيع حول البطاقات",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_btn_style",
@@ -3943,7 +3952,8 @@
           "format": "switch",
           "label": "✨ ظهور متتابع للعناصر",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         },
         {
           "id": "s_hide_mobile",
@@ -3952,7 +3962,8 @@
           "format": "switch",
           "label": "📱 إخفاء على الجوال",
           "required": false,
-          "value": false
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_hide_desktop",
@@ -3961,27 +3972,8 @@
           "format": "switch",
           "label": "🖥️ إخفاء على الكمبيوتر",
           "required": false,
-          "value": false
-        },
-        {
-          "id": "s_from",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إظهار ابتداءً من (اختياري)",
-          "required": false,
-          "value": ""
-        },
-        {
-          "id": "s_to",
-          "icon": "sicon-calendar-time",
-          "type": "string",
-          "format": "datetime",
-          "inputType": "date",
-          "label": "🗓️ إخفاء بعد (اختياري)",
-          "required": false,
-          "value": ""
+          "value": false,
+          "selected": false
         },
         {
           "id": "s_anchor",
@@ -4001,7 +3993,8 @@
           "format": "switch",
           "label": "💡 مساعد الإعداد داخل محرر الثيم (لا يراه العملاء)",
           "required": false,
-          "value": true
+          "value": true,
+          "selected": true
         }
       ],
       "key": "83dfb4d0-6464-5d95-b38e-c70654d7d704",

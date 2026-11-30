@@ -33,7 +33,7 @@ export function hijri(d: Date): { y: number; m: number; d: number } {
     return { y: parseInt(p.year), m: parseInt(p.month), d: parseInt(p.day) };
   } catch { return { y: 0, m: 0, d: 0 }; }
 }
-export const hijriLabel = (d: Date, en = false) => { try { return new Intl.DateTimeFormat(en ? 'en-u-ca-islamic-umalqura' : 'ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch { return ''; } };
+export const hijriLabel = (d: Date, en = false) => { try { return new Intl.DateTimeFormat(en ? 'en-u-ca-islamic-umalqura' : 'ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch { return ''; } };
 export const gregLabel = (d: Date, en = false) => new Intl.DateTimeFormat(en ? 'en-GB' : 'ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long' }).format(d);
 /** Gregorian dates of Hijri (month, day) within [from, from+span]. */
 function findHijri(m: number, d: number, from: Date, span: number): Date[] {
