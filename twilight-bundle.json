@@ -390,7 +390,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -400,7 +400,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -410,7 +410,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -420,7 +420,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -430,7 +430,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -440,7 +440,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -880,7 +880,7 @@
         },
         {
             "title": "طقم · يُشترى معاً",
-            "icon": "sicon-plus-circle",
+            "icon": "sicon-add-circle",
             "name": "taqm-together",
             "fields": [
                 {
@@ -1185,7 +1185,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1195,7 +1195,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1205,7 +1205,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1215,7 +1215,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1225,7 +1225,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1235,7 +1235,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -1960,7 +1960,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1970,7 +1970,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1980,7 +1980,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -1990,7 +1990,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2000,7 +2000,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2010,7 +2010,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -2450,7 +2450,7 @@
         },
         {
             "title": "طقم · كل ما زدت وفّرت",
-            "icon": "sicon-chart-line",
+            "icon": "sicon-graph-line",
             "name": "taqm-tiers",
             "fields": [
                 {
@@ -2728,7 +2728,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2738,7 +2738,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2748,7 +2748,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2758,7 +2758,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2768,7 +2768,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -2778,7 +2778,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",
@@ -3525,7 +3525,7 @@
                 },
                 {
                     "id": "s_accent",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3535,7 +3535,7 @@
                 },
                 {
                     "id": "s_accent2",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3545,7 +3545,7 @@
                 },
                 {
                     "id": "s_bg",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3555,7 +3555,7 @@
                 },
                 {
                     "id": "s_text",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3565,7 +3565,7 @@
                 },
                 {
                     "id": "s_card",
-                    "icon": "sicon-color-palette",
+                    "icon": "sicon-art-palette",
                     "type": "string",
                     "format": "color",
                     "inputType": "color",
@@ -3575,7 +3575,7 @@
                 },
                 {
                     "id": "s_bg_image",
-                    "icon": "sicon-image-landscape",
+                    "icon": "sicon-image",
                     "type": "string",
                     "format": "image",
                     "label": "🖼️ صورة خلفية للقسم (اختياري)",

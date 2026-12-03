@@ -10,12 +10,12 @@ def T(id, label, value="", ml=True, fmt="text", req=False, mx=120, ph=""):
     if ml: f["multilanguage"] = True
     return f
 def TA(id, label, value="", mx=300, ph=""): return T(id, label, value, fmt="textarea", mx=mx, ph=ph)
-def IMG(id, label, value=""): return {"id": id, "icon": "sicon-image-landscape", "type": "string", "format": "image", "label": label, "required": False, "value": value}
+def IMG(id, label, value=""): return {"id": id, "icon": "sicon-image", "type": "string", "format": "image", "label": label, "required": False, "value": value}
 def URL(id, label, value=""):
     # form-builder-3 rejects relative links ("/", "/cart") as invalid and refuses to save; leave empty (component falls back to the right store page) or use a full https URL.
     if value and not str(value).startswith("http"): value = ""
     return {"id": id, "icon": "sicon-link", "type": "string", "format": "url", "label": label, "required": False, "value": value, "placeholder": "https://… (فارغ = الصفحة المناسبة في متجرك)"}
-def COLOR(id, label, value=""): return {"id": id, "icon": "sicon-color-palette", "type": "string", "format": "color", "inputType": "color", "label": label, "required": False, "value": value}
+def COLOR(id, label, value=""): return {"id": id, "icon": "sicon-art-palette", "type": "string", "format": "color", "inputType": "color", "label": label, "required": False, "value": value}
 def SW(id, label, v=False): return {"id": id, "icon": "sicon-toggle-off", "type": "boolean", "format": "switch", "label": label, "required": False, "value": v, "selected": v}
 def NUM(id, label, v, mn, mx): return {"id": id, "icon": "sicon-hashtag", "type": "number", "format": "slider", "label": label, "required": False, "value": v, "minimum": mn, "maximum": mx}
 def INT(id, label, v=0, req=False): return {"id": id, "icon": "sicon-hashtag", "type": "number", "format": "number", "label": label, "required": req, "value": v}
